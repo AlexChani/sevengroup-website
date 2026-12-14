@@ -1,0 +1,71 @@
+{
+    "nav": {
+      "products": "Products",
+      "about": "About Us",
+      "contact": "Contact",
+      "requestQuote": "Request a Quote"
+    },
+    "footer": {
+      "description": "Fire safety equipment distribution · Georgia",
+      "products": "Products",
+      "about": "About Us",
+      "contact": "Contact"
+    },
+    "home": {
+      "eyebrow": "FIRE SAFETY EQUIPMENT · GEORGIA",
+      "title": "Fire safety equipment for safer buildings",
+      "description": "sevengroup imports and distributes fire alarm systems, detection equipment and emergency exit signs for businesses and contractors across Georgia.",
+      "explore": "Explore Products",
+      "contact": "Contact",
+      "catalogue": "CATALOGUE",
+      "products": "Products",
+      "products-description": "Browse individual products and request information about the equipment you need.",
+      "about": "ABOUT US",
+      "about-title": "A fire safety equipment supplier in Georgia",
+      "about-description": "We supply fire safety equipment to businesses, contractors and organisations. Contact us if you’re sourcing equipment for a new system or looking to replace an existing device.",
+      "contact-eyebrow": "CONTACT",
+      "contact-title": "Tell us what your project needs",
+      "contact-description": "Request product information, check availability or ask for a quoteand our team will get back to you."
+    },
+    "products": {
+      "brand": "Brand",
+      "model": "Model",
+      "price": "Price",
+      "priceOnRequest": "Price on request",
+      "viewDetails": "View details",
+      "specifications": "Technical Specifications",
+      "datasheets": "Technical Documentation",
+      "downloadDatasheet": "Download",
+      "back": "All Products"
+    },
+    "contact": {
+      "title": "Request a Quote",
+      "name": "Full name",
+      "namePlaceholder": "Your full name",
+      "email": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "phone": "Phone number",
+      "phonePlaceholder": "+995...",
+      "company": "Company",
+      "companyPlaceholder": "Company name",
+      "productsTitle": "Products of Interest",
+      "productsDescription": "Add one or more products and specify the quantity. You can leave this section empty for general inquiries.",
+      "product": "Product",
+      "selectProduct": "Select a product",
+      "otherProduct": "Other / Not listed",
+      "otherProductDescription": "Describe the product you need",
+      "otherProductPlaceholder": "For example, smoke detector",
+      "quantity": "Quantity",
+      "addProduct": "Add a product",
+      "removeProduct": "Remove",
+      "message": "Additional message",
+      "messagePlaceholder": "Tell us about your requirements or any questions you have...",
+      "submit": "Send inquiry",
+      "submitting": "Sending...",
+      "successTitle": "Your inquiry was sent successfully!",
+      "successDescription": "Thank you for contacting us. Our team will get back to you.",
+      "sendAnother": "Send another inquiry",
+      "noSpecificProducts": "No specific products selected. General inquiry.",
+      "emailSubject": "New inquiry from the SevenGroup website"
+    }
+  }
