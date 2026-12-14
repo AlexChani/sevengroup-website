@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import products from "../data/products";
 import ContactForm from "../components/contact/ContactForm";
 import SpecificationsTable from "../components/products/SpecificationsTable";
+import publicAsset from "../utils/publicAsset";
 import "./ProductDetails.css";
 
 function ProductDetails() {
@@ -57,7 +58,7 @@ function ProductDetails() {
             onClick={handleBack}
             type="button"
           >
-            <img src="/images/back-arrow.svg" alt="" />
+            <img src={publicAsset('/images/back-arrow.svg')} alt="" />
             {t("products.back")}
           </button>
 
@@ -66,7 +67,7 @@ function ProductDetails() {
               <div className="product-gallery">
                 <div className="product-details__image-wrapper">
                   <img
-                    src={activeImage}
+                    src={publicAsset(activeImage)}
                     alt={product.name[language]}
                     className="product-details__image"
                   />
@@ -85,7 +86,7 @@ function ProductDetails() {
                         aria-label={`View image ${index + 1}`}
                         aria-pressed={activeImageIndex === index}
                       >
-                        <img src={image} alt="" />
+                        <img src={publicAsset(image)} alt="" />
                       </button>
                     ))}
                   </div>
@@ -122,11 +123,11 @@ function ProductDetails() {
                   {documents.map(([documentLanguage, filePath]) => (
                     <a
                       key={documentLanguage}
-                      href={filePath}
+                      href={publicAsset(filePath)}
                       download
                       className="product-downloads__link"
                     >
-                      <img src="/images/download.svg" alt="" />
+                      <img src={publicAsset('/images/download.svg')} alt="" />
                       <span>{t("products.downloadDatasheet")}</span>
                       <span>
                         ({documentLanguage === "ka" ? "ქართული" : "English"})

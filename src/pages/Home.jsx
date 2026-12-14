@@ -5,6 +5,7 @@ import useHomeNavigation from "../hooks/useHomeNavigation";
 import products from "../data/products";
 import ProductGrid from "../components//products/ProductGrid";
 import ContactForm from "../components/contact/ContactForm";
+import publicAsset from "../utils/publicAsset";
 import "./Home.css";
 
 function Home() {
@@ -53,7 +54,7 @@ function Home() {
             }}
           >
             {t("home.explore")}
-            <img src="/images/arrow.svg" alt="" />
+            <img src={publicAsset('/images/arrow.svg')} alt="" />
           </a>
           <a
             className="hero-contact"
@@ -67,7 +68,7 @@ function Home() {
           </a>
         </div>
         <img
-          src="/images/heroImage.jpg"
+          src={publicAsset('/images/heroImage.jpg')}
           alt="hero-image"
           className="hero-image"
         />

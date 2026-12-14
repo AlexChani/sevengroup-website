@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 import useHomeNavigation from '../../hooks/useHomeNavigation';
+import publicAsset from "../../utils/publicAsset";
 
 import './Navbar.css';
 
@@ -18,7 +19,7 @@ function Navbar() {
                         goToHome();
                     }}
                 >
-                    <img src="/images/SevenGroupIconCrop.jpg" alt="SevenGroup" />
+                    <img src={publicAsset('/images/SevenGroupIconCrop.jpg')} alt="SevenGroup" />
                 </a>
 
                 <LanguageSwitcher />

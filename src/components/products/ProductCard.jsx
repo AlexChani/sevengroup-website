@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import publicAsset from "../../utils/publicAsset";
 
 function ProductCard({ product }) {
   const { lang } = useParams();
@@ -30,7 +31,7 @@ function ProductCard({ product }) {
       <div className="product-card__image-wrapper">
         {product.image ? (
           <img
-            src={product.image}
+            src={publicAsset(product.image)}
             alt={productName}
             className="product-card__image"
             loading="lazy"
@@ -60,7 +61,7 @@ function ProductCard({ product }) {
         <span className="product-card__details">
           {t("products.viewDetails")}
           <img
-            src="/images/arrow.svg"
+            src={publicAsset('/images/arrow.svg')}
             alt=""
             className="product-card__arrow"
             aria-hidden="true"
