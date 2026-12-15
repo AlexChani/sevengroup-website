@@ -39,7 +39,9 @@
       "back": "All Products",
       "contact-eyebrow": "CONTACT",
       "contact-title": "Interested in this product?",
-      "contact-description": "Tell us the quantity and project requirements. Ask about pricing, availability or technical information."
+      "contact-description": "Tell us the quantity and project requirements. Ask about pricing, availability or technical information.",
+      "requestQuote": "Request a Quote",
+      "technicalInformation": "Technical Information"
     },
     "contact": {
       "title": "Request a Quote",

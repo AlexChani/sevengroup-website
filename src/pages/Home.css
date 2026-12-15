@@ -162,6 +162,24 @@ h4 {
     .products-section, .about-section, .contact-section {
         padding: 2.75rem 2rem;
     }
+
+    .about-section {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 3rem;
+    }
+    
+    .about-section > div {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .about-section > .section-description {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+    }
 }
 
 @media (min-width: 64rem) {

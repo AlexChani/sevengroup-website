@@ -20,7 +20,11 @@ function LanguageSwitcher() {
         );
 
         navigate(
-            `/${nextLanguage}${currentPage}${location.search}${location.hash}`
+            `/${nextLanguage}${currentPage}${location.search}${location.hash}`,
+            {
+                replace: true,
+                state: location.state
+            }
         );
     }
 

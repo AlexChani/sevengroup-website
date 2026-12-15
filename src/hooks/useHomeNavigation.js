@@ -29,9 +29,33 @@ function useHomeNavigation() {
                 behavior: 'smooth',
                 block: 'start'
             });
-        } else {
-            navigate(`${homePath}#${sectionId}`);
+            return;
         }
+    
+        const hasReturnLocation =
+            typeof location.state?.returnTo === "string";
+    
+        const savedPosition = hasReturnLocation
+            ? sessionStorage.getItem("productsScrollPosition")
+            : null;
+    
+        const restoreScrollY =
+            sectionId === "products" && savedPosition !== null
+                ? Number(savedPosition)
+                : undefined;
+    
+        const canRestore =
+            typeof restoreScrollY === "number" &&
+            Number.isFinite(restoreScrollY);
+    
+        const destination = canRestore
+            ? homePath
+            : `${homePath}#${sectionId}`;
+    
+        navigate(destination, {
+            replace: canRestore,
+            state: canRestore ? { restoreScrollY } : undefined
+        });
     }
 
     return { language, goToHome, goToSection };

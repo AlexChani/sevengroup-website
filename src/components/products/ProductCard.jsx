@@ -1,10 +1,12 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import publicAsset from "../../utils/publicAsset";
 
 function ProductCard({ product }) {
   const { lang } = useParams();
   const { t } = useTranslation();
+
+  const location = useLocation();
 
   const language = lang === "en" ? "en" : "ka";
 
@@ -24,8 +26,14 @@ function ProductCard({ product }) {
     <Link
       to={`/${language}/products/${product.slug}`}
       className="product-card"
+      state={{
+        returnTo: `${location.pathname}${location.search}${location.hash}`,
+      }}
       onClick={() => {
-        sessionStorage.setItem("productsScrollPosition", window.scrollY);
+        sessionStorage.setItem(
+          "productsScrollPosition",
+          String(window.scrollY)
+        );
       }}
     >
       <div className="product-card__image-wrapper">
@@ -61,7 +69,7 @@ function ProductCard({ product }) {
         <span className="product-card__details">
           {t("products.viewDetails")}
           <img
-            src={publicAsset('/images/arrow.svg')}
+            src={publicAsset("/images/arrow.svg")}
             alt=""
             className="product-card__arrow"
             aria-hidden="true"

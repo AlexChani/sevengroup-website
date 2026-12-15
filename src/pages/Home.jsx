@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
-import { useNavigationType } from "react-router-dom";
+import { useNavigationType, useLocation } from "react-router-dom";
 import useHomeNavigation from "../hooks/useHomeNavigation";
 import products from "../data/products";
 import ProductGrid from "../components//products/ProductGrid";
@@ -12,28 +12,48 @@ function Home() {
   const { t } = useTranslation();
   const { language, goToSection } = useHomeNavigation();
 
+  const location = useLocation();
   const navigationType = useNavigationType();
 
   useEffect(() => {
+    const statePosition = location.state?.restoreScrollY;
     const savedPosition = sessionStorage.getItem("productsScrollPosition");
 
-    if (savedPosition === null) return;
+    const shouldRestoreFromState = typeof statePosition === "number";
+
+    const shouldRestoreFromHistory =
+      navigationType === "POP" && savedPosition !== null;
+
+    if (!shouldRestoreFromState && !shouldRestoreFromHistory) {
+      return;
+    }
+
+    const position = shouldRestoreFromState
+      ? statePosition
+      : Number(savedPosition);
+
+    if (!Number.isFinite(position)) return;
 
     sessionStorage.removeItem("productsScrollPosition");
 
-    if (navigationType !== "POP") return;
+    let secondFrame;
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
         const root = document.documentElement;
         const previousBehavior = root.style.scrollBehavior;
 
         root.style.scrollBehavior = "auto";
-        window.scrollTo(0, Number(savedPosition));
+        window.scrollTo(0, position);
         root.style.scrollBehavior = previousBehavior;
       });
     });
-  }, [navigationType]);
+
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, [navigationType, location.key, location.state?.restoreScrollY]);
 
   return (
     <>

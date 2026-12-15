@@ -1,4 +1,4 @@
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import products from "../data/products";
@@ -10,9 +10,26 @@ import "./ProductDetails.css";
 function ProductDetails() {
   const { slug, lang } = useParams();
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const language = lang === "en" ? "en" : "ka";
 
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
   const product = products.find((item) => item.slug === slug);
+
+  const documents = Object.entries(product?.documents ?? {});
+
+  const gallery = product?.gallery?.length
+    ? product.gallery
+    : product?.image
+    ? [product.image]
+    : [];
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [slug]);
 
   if (!product) {
     return (
@@ -23,31 +40,41 @@ function ProductDetails() {
     );
   }
 
-  const navigate = useNavigate();
+  const activeImage = gallery[activeImageIndex] ?? gallery[0];
 
   function handleBack() {
-    if (window.history.state?.idx > 0) {
-      navigate(-1);
-    } else {
-      navigate(`/${language}#products`);
-    }
+    const hasReturnLocation = typeof location.state?.returnTo === "string";
+
+    const originalPath = hasReturnLocation
+      ? location.state.returnTo
+      : `/${language}`;
+
+    const localizedPath = originalPath.replace(
+      /^\/(ka|en)(?=\/|$)/,
+      `/${language}`
+    );
+
+    const savedPosition = sessionStorage.getItem("productsScrollPosition");
+
+    const restoreScrollY =
+      hasReturnLocation && savedPosition !== null
+        ? Number(savedPosition)
+        : undefined;
+
+    const canRestore =
+      typeof restoreScrollY === "number" && Number.isFinite(restoreScrollY);
+
+    const returnPath = canRestore
+      ? localizedPath.split("#")[0]
+      : `${localizedPath.split("#")[0]}#products`;
+
+    sessionStorage.removeItem("productsScrollPosition");
+
+    navigate(returnPath, {
+      replace: true,
+      state: canRestore ? { restoreScrollY } : undefined,
+    });
   }
-
-  const documents = Object.entries(product.documents ?? {});
-
-  const gallery = product?.gallery?.length
-    ? product.gallery
-    : product?.image
-    ? [product.image]
-    : [];
-
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-
-  useEffect(() => {
-    setActiveImageIndex(0);
-  }, [slug]);
-
-  const activeImage = gallery[activeImageIndex] ?? gallery[0];
 
   return (
     <>
