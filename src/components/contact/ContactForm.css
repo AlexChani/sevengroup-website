@@ -114,7 +114,8 @@
 
 .contact-form__product-heading h4 {
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--color-primary);
 }
 
 .contact-form__product-fields {

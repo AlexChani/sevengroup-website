@@ -8,6 +8,12 @@
     gap: var(--spacing-md);
 }
 
+.hero-texts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md); 
+}
+
 .eyebrow {
     display: flex;
     align-items: center;
@@ -75,6 +81,10 @@ h1 {
     gap: var(--spacing-sm);
 }
 
+.products-container {
+    margin-top: var(--spacing-md);
+}
+
 .section-eyebrow {
     color: var(--color-accent);
     font-size: var(--text-xs);
@@ -97,6 +107,12 @@ h2 {
     flex-direction: column;
     gap: var(--spacing-sm);
     background-color: var(--color-surface);
+}
+
+.about-section div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
 }
 
 h3 {
@@ -128,4 +144,36 @@ h4 {
 
 .contact-section-description {
     color: var(--color-border);
+}
+
+@media (min-width: 48rem) {
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        min-height: 30rem;
+        gap: 5%;
+        padding: 2.75rem 2rem;
+    }
+
+    .hero-image {
+        max-width: 50%;
+    } 
+
+    .products-section, .about-section, .contact-section {
+        padding: 2.75rem 2rem;
+    }
+}
+
+@media (min-width: 64rem) {
+    .hero, .about-section, .contact-section {
+        padding: 4rem 8rem;
+    }
+
+    .products-section .section-description, .products-section .section-eyebrow, .products-section h2 {
+        padding: 0 4rem;
+    }
+
+    .products-section{
+        padding: 2.75rem 4rem;
+    }
 }

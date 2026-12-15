@@ -38,37 +38,40 @@ function Home() {
   return (
     <>
       <section className="hero" id="home" aria-labelledby="hero-heading">
-        <div className="eyebrow">
-          <div className="line"></div>
-          <p>{t("home.eyebrow")}</p>
+        <div className="hero-texts">
+          <div className="eyebrow">
+            <div className="line"></div>
+            <p>{t("home.eyebrow")}</p>
+          </div>
+          <h1 id="hero-heading">{t("home.title")}</h1>
+          <p className="hero-description">{t("home.description")}</p>
+          <div className="hero-buttons">
+            <a
+              className="hero-explore"
+              href={`/${language}#products`}
+              onClick={(e) => {
+                e.preventDefault();
+                goToSection("products");
+              }}
+            >
+              {t("home.explore")}
+              <img src={publicAsset("/images/arrow.svg")} alt="" />
+            </a>
+            <a
+              className="hero-contact"
+              href={`/${language}#contact`}
+              onClick={(e) => {
+                e.preventDefault();
+                goToSection("contact");
+              }}
+            >
+              {t("home.contact")}
+            </a>
+          </div>
         </div>
-        <h1 id="hero-heading">{t("home.title")}</h1>
-        <p className="hero-description">{t("home.description")}</p>
-        <div className="hero-buttons">
-          <a
-            className="hero-explore"
-            href={`/${language}#products`}
-            onClick={(e) => {
-              e.preventDefault();
-              goToSection("products");
-            }}
-          >
-            {t("home.explore")}
-            <img src={publicAsset('/images/arrow.svg')} alt="" />
-          </a>
-          <a
-            className="hero-contact"
-            href={`/${language}#contact`}
-            onClick={(e) => {
-              e.preventDefault();
-              goToSection("contact");
-            }}
-          >
-            {t("home.contact")}
-          </a>
-        </div>
+
         <img
-          src={publicAsset('/images/heroImage.jpg')}
+          src={publicAsset("/images/heroImage.jpg")}
           alt="hero-image"
           className="hero-image"
         />
@@ -92,8 +95,10 @@ function Home() {
         id="about"
         aria-labelledby="home-about-heading"
       >
-        <p className="section-eyebrow">{t("home.about")}</p>
-        <h3 id="home-about-heading">{t("home.about-title")}</h3>
+        <div>
+          <p className="section-eyebrow">{t("home.about")}</p>
+          <h3 id="home-about-heading">{t("home.about-title")}</h3>
+        </div>
         <p className="section-description">{t("home.about-description")}</p>
       </section>
 

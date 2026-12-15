@@ -98,8 +98,8 @@ body {
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
-  overscroll-behavior-y: none;
-  background-color: var(--color-background);
+  overscroll-behavior-y: auto;
+  background-color: var(--color-text);
 }
 
 body {

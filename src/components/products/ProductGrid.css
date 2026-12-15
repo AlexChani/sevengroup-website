@@ -175,7 +175,7 @@
 
 /* Desktop */
 
-@media (min-width: 80rem) {
+@media (min-width: 64rem) {
     .product-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1.5rem;

@@ -65,3 +65,49 @@ p {
 .footer-nav a:active {
     color: var(--color-accent);
 }
+
+@media (min-width: 48rem) {
+    footer {
+        display: grid;
+        min-height: 5.5rem;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "title nav"
+            "desc nav"
+            "divider divider"
+            "copyright copyright";
+
+        column-gap: 2rem;
+        row-gap: 0.5rem;
+        align-content: center;
+    }
+
+    footer > .title {
+        grid-area: title;
+    }
+
+    footer > .desc {
+        grid-area: desc;
+    }
+
+    footer > .footer-nav {
+        grid-area: nav;
+        margin-top: 0;
+        justify-self: end;
+        align-self: center;
+        flex-wrap: nowrap;
+        gap: clamp(1rem, 2vw, 2rem);
+    }
+
+    footer > .divider {
+        grid-area: divider;
+    }
+
+    footer > p:last-child {
+        grid-area: copyright;
+    }
+
+    .desc {
+        font-size: var(--text-sm);
+    }
+}

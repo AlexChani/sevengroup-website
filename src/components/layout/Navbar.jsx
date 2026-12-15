@@ -11,42 +11,50 @@ function Navbar() {
 
     return (
         <header>
-            <div className="header-row">
+            <div className="header-container">
+
                 <a
+                    className="header-logo"
                     href={`/${language}`}
                     onClick={(e) => {
                         e.preventDefault();
                         goToHome();
                     }}
                 >
-                    <img src={publicAsset('/images/SevenGroupIconCrop.jpg')} alt="SevenGroup" />
+                    <img
+                        src={publicAsset('/images/SevenGroupIconCrop.jpg')}
+                        alt="SevenGroup"
+                    />
                 </a>
 
-                <LanguageSwitcher />
+                <nav>
+                    <a href={`/${language}#products`} onClick={(e) => {
+                        e.preventDefault();
+                        goToSection('products');
+                    }}>
+                        {t('nav.products')}
+                    </a>
+
+                    <a href={`/${language}#about`} onClick={(e) => {
+                        e.preventDefault();
+                        goToSection('about');
+                    }}>
+                        {t('nav.about')}
+                    </a>
+
+                    <a href={`/${language}#contact`} onClick={(e) => {
+                        e.preventDefault();
+                        goToSection('contact');
+                    }}>
+                        {t('nav.contact')}
+                    </a>
+                </nav>
+
+                <div className="header-language">
+                    <LanguageSwitcher />
+                </div>
+
             </div>
-
-            <nav>
-                <a href={`/${language}#products`} onClick={(e) => {
-                    e.preventDefault();
-                    goToSection('products');
-                }}>
-                    {t('nav.products')}
-                </a>
-
-                <a href={`/${language}#about`} onClick={(e) => {
-                    e.preventDefault();
-                    goToSection('about');
-                }}>
-                    {t('nav.about')}
-                </a>
-
-                <a href={`/${language}#contact`} onClick={(e) => {
-                    e.preventDefault();
-                    goToSection('contact');
-                }}>
-                    {t('nav.contact')}
-                </a>
-            </nav>
         </header>
     );
 }

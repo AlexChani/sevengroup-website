@@ -58,7 +58,7 @@ function ProductDetails() {
             onClick={handleBack}
             type="button"
           >
-            <img src={publicAsset('/images/back-arrow.svg')} alt="" />
+            <img src={publicAsset("/images/back-arrow.svg")} alt="" />
             {t("products.back")}
           </button>
 
@@ -94,73 +94,99 @@ function ProductDetails() {
               </div>
             )}
 
-            <div className="product-details__info">
-              <h1>{product.name[language]}</h1>
-              <p className="product-details__brand">{product.brand}</p>
-              <p className="product-details__model">{product.model}</p>
+            <div className="product-details__right-column">
+              <div className="product-details__info">
+                <h1>{product.name[language]}</h1>
+                <p className="product-details__brand">{product.brand}</p>
+                <p className="product-details__model">{product.model}</p>
 
-              <h2 className="product-details__price">
-                {typeof product.price === "number"
-                  ? new Intl.NumberFormat(
-                      language === "ka" ? "ka-GE" : "en-US",
-                      {
-                        style: "currency",
-                        currency: "GEL",
-                        maximumFractionDigits: 0,
-                      }
-                    ).format(product.price)
-                  : t("products.priceOnRequest")}
-              </h2>
+                <h2 className="product-details__price">
+                  {typeof product.price === "number"
+                    ? new Intl.NumberFormat(
+                        language === "ka" ? "ka-GE" : "en-US",
+                        {
+                          style: "currency",
+                          currency: "GEL",
+                          maximumFractionDigits: 0,
+                        }
+                      ).format(product.price)
+                    : t("products.priceOnRequest")}
+                </h2>
 
-              <p className="section-description">
-                {product.description[language]}
-              </p>
+                <p className="section-description">
+                  {product.description[language]}
+                </p>
 
-              {documents.length > 0 && (
-                <section className="product-downloads">
-                  <h2>{t("products.datasheets")}</h2>
+                <div className="product-details__actions">
+                  <a href="#contact" className="product-details__quote">
+                    {t("products.requestQuote")}
+                    <img src={publicAsset("/images/arrow.svg")} alt="" />
+                  </a>
 
-                  {documents.map(([documentLanguage, filePath]) => (
-                    <a
-                      key={documentLanguage}
-                      href={publicAsset(filePath)}
-                      download
-                      className="product-downloads__link"
-                    >
-                      <img src={publicAsset('/images/download.svg')} alt="" />
-                      <span>{t("products.downloadDatasheet")}</span>
-                      <span>
-                        ({documentLanguage === "ka" ? "ქართული" : "English"})
-                      </span>
-                    </a>
-                  ))}
-                </section>
-              )}
+                  <a
+                    href="#specifications"
+                    className="product-details__technical"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document
+                        .getElementById("specifications")
+                        ?.scrollIntoView({
+                          behavior: "smooth",
+                        });
+                    }}
+                  >
+                    {t("products.technicalInformation")}
+                  </a>
+                </div>
+
+                {documents.length > 0 && (
+                  <section className="product-downloads">
+                    <h2>{t("products.datasheets")}</h2>
+
+                    {documents.map(([documentLanguage, filePath]) => (
+                      <a
+                        key={documentLanguage}
+                        href={publicAsset(filePath)}
+                        download
+                        className="product-downloads__link"
+                      >
+                        <img src={publicAsset("/images/download.svg")} alt="" />
+                        <span>{t("products.downloadDatasheet")}</span>
+                        <span>
+                          ({documentLanguage === "ka" ? "ქართული" : "English"})
+                        </span>
+                      </a>
+                    ))}
+                  </section>
+                )}
+              </div>
+
+              <section className="product-specifications" id="specifications">
+                <h2>{t("products.specifications")}</h2>
+                <SpecificationsTable
+                  specifications={product.specifications}
+                  language={language}
+                />
+              </section>
             </div>
           </div>
-
-          <section className="product-specifications">
-            <h2>{t("products.specifications")}</h2>
-            <SpecificationsTable
-              specifications={product.specifications}
-              language={language}
-            />
-          </section>
         </div>
       </section>
 
       <section
         className="contact-section"
         id="contact"
-        aria-labelledby="home-contact-heading"
+        aria-labelledby="products-contact-heading"
       >
-        <p className="contact-section-eyebrow">{t("home.contact-eyebrow")}</p>
-        <h4 id="home-contact-heading">{t("home.contact-title")}</h4>
+        <p className="contact-section-eyebrow">
+          {t("products.contact-eyebrow")}
+        </p>
+        <h4 id="products-contact-heading">{t("products.contact-title")}</h4>
         <p className="contact-section-description">
-          {t("home.contact-description")}
+          {t("products.contact-description")}
         </p>
         <div className="contact-form-gap"></div>
-        <ContactForm />
+        <ContactForm product={product} />
       </section>
     </>
   );

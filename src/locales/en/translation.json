@@ -36,7 +36,10 @@
       "specifications": "Technical Specifications",
       "datasheets": "Technical Documentation",
       "downloadDatasheet": "Download",
-      "back": "All Products"
+      "back": "All Products",
+      "contact-eyebrow": "CONTACT",
+      "contact-title": "Interested in this product?",
+      "contact-description": "Tell us the quantity and project requirements. Ask about pricing, availability or technical information."
     },
     "contact": {
       "title": "Request a Quote",
