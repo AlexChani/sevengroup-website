@@ -1,7 +1,7 @@
 const contactDetails = {
-    phoneDisplay: "+995 5XX XX XX XX",
-    phoneLink: "+9955XXXXXXXX",
-    email: "info@yourdomain.ge"
+    phoneDisplay: "+995 599 20 69 69",
+    phoneLink: "+995599206969",
+    email: "sevengroup.georgia@gmail.com"
 };
 
 export default contactDetails;
