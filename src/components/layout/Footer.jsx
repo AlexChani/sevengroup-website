@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import useHomeNavigation from '../../hooks/useHomeNavigation';
+import ContactInfo from "../contact/ContactInfo";
 
 import './Footer.css';
 
@@ -51,7 +52,10 @@ function Footer() {
 
             <div className="divider"></div>
 
-            <p>© {new Date().getFullYear()} sevengroup.</p>
+            <div className='footer-bottom'>
+                <p>© {new Date().getFullYear()} sevengroup.</p>
+                <ContactInfo variant="footer" />
+            </div>
         </footer>
     );
 }

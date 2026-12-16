@@ -5,6 +5,7 @@ import products from "../data/products";
 import ContactForm from "../components/contact/ContactForm";
 import SpecificationsTable from "../components/products/SpecificationsTable";
 import publicAsset from "../utils/publicAsset";
+import ContactInfo from "../components/contact/ContactInfo";
 import "./ProductDetails.css";
 
 function ProductDetails() {
@@ -208,12 +209,20 @@ function ProductDetails() {
         <p className="contact-section-eyebrow">
           {t("products.contact-eyebrow")}
         </p>
+
         <h4 id="products-contact-heading">{t("products.contact-title")}</h4>
+
         <p className="contact-section-description">
           {t("products.contact-description")}
         </p>
-        <div className="contact-form-gap"></div>
-        <ContactForm product={product} />
+
+        <div className="contact-section__content">
+          <ContactInfo variant="section" />
+
+          <div className="contact-section__form">
+            <ContactForm product={product} />
+          </div>
+        </div>
       </section>
     </>
   );

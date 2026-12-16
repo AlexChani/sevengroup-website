@@ -7,8 +7,58 @@
     );
 }
 
+/* CONTACT BAR */
+
+.header-contact-bar {
+    width: 100%;
+    background-color: var(--color-accent);
+}
+
+.header-contact-bar__inner {
+    width: 100%;
+    padding: 0.4rem 0.75rem;
+}
+
+.header-contact-bar .contact-info--header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(0.75rem, 4vw, 1.5rem);
+    width: 100%;
+}
+
+.header-contact-bar .contact-info--header .contact-info__link {
+    display: flex;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 0.4rem;
+}
+
+.header-contact-bar .contact-info--header .contact-info__link img {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+}
+
+.header-contact-bar .contact-info--header .contact-info__label {
+    display: none;
+}
+
+.header-contact-bar .contact-info--header .contact-info__value {
+    color: white;
+    font-size: clamp(0.68rem, 2.8vw, 0.78rem);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* STICKY NAVIGATION HEADER */
+
 header {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     width: 100%;
@@ -33,7 +83,6 @@ header {
 
 .header-logo {
     grid-area: logo;
-
     display: flex;
     align-items: center;
     height: var(--header-row-height);
@@ -47,7 +96,6 @@ header {
 
 .header-language {
     grid-area: language;
-
     display: flex;
     align-items: center;
     justify-self: end;
@@ -59,11 +107,9 @@ header {
 
 nav {
     grid-area: nav;
-
     display: flex;
     justify-content: space-evenly;
     min-height: var(--header-nav-height);
-
     margin-inline: calc(-1 * var(--container-padding));
 }
 
@@ -89,19 +135,38 @@ nav a:active {
     color: var(--color-accent);
 }
 
-
 /* TABLET AND DESKTOP */
 
 @media (min-width: 48rem) {
-
     :root {
         --header-height: var(--header-row-height);
+    }
+
+    .header-contact-bar__inner {
+        min-height: 2.25rem;
+        max-width: var(--container-width);
+        margin-inline: auto;
+        padding: 0 var(--container-padding);
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .header-contact-bar .contact-info--header {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+        width: auto;
+    }
+
+    .header-contact-bar .contact-info--header .contact-info__link {
+        flex: 0 0 auto;
     }
 
     .header-container {
         grid-template-columns: auto minmax(0, 1fr) auto;
         grid-template-areas: "logo nav language";
-
         column-gap: clamp(1rem, 2vw, 2rem);
         min-height: var(--header-row-height);
     }

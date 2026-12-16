@@ -59,7 +59,12 @@ p {
     font-size: var(--text-sm);
 }
 
-
+.footer-bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
 
 
 .footer-nav a:active {
@@ -70,14 +75,16 @@ p {
     footer {
         display: grid;
         min-height: 5.5rem;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas:
-            "title nav"
-            "desc nav"
-            "divider divider"
-            "copyright copyright";
 
-        column-gap: 2rem;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+
+        grid-template-areas:
+            "title contact nav"
+            "desc contact nav"
+            "divider divider divider"
+            "copyright copyright copyright";
+
+        column-gap: clamp(1rem, 2vw, 2.5rem);
         row-gap: 0.5rem;
         align-content: center;
     }
@@ -88,6 +95,13 @@ p {
 
     footer > .desc {
         grid-area: desc;
+    }
+
+    footer .contact-info--footer {
+        grid-area: contact;
+        align-self: center;
+        min-width: 0;
+        width: 100%;
     }
 
     footer > .footer-nav {

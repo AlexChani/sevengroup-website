@@ -72,5 +72,9 @@
       "sendAnother": "Send another inquiry",
       "noSpecificProducts": "No specific products selected. General inquiry.",
       "emailSubject": "New inquiry from the SevenGroup website"
+    },
+    "contactInfo": {
+      "phone": "Phone",
+      "email": "Email"
     }
   }

@@ -6,6 +6,7 @@ import products from "../data/products";
 import ProductGrid from "../components//products/ProductGrid";
 import ContactForm from "../components/contact/ContactForm";
 import publicAsset from "../utils/publicAsset";
+import ContactInfo from "../components/contact/ContactInfo";
 import "./Home.css";
 
 function Home() {
@@ -128,12 +129,20 @@ function Home() {
         aria-labelledby="home-contact-heading"
       >
         <p className="contact-section-eyebrow">{t("home.contact-eyebrow")}</p>
+
         <h4 id="home-contact-heading">{t("home.contact-title")}</h4>
+
         <p className="contact-section-description">
           {t("home.contact-description")}
         </p>
-        <div className="contact-form-gap"></div>
-        <ContactForm />
+
+        <div className="contact-section__content">
+          <ContactInfo variant="section" />
+
+          <div className="contact-section__form">
+            <ContactForm />
+          </div>
+        </div>
       </section>
     </>
   );

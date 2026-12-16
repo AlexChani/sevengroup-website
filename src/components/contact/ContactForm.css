@@ -151,13 +151,29 @@
     align-self: flex-start;
     min-width: 10rem;
     padding: 0.85rem 1.5rem;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+
     color: var(--color-text-light);
     background-color: var(--color-primary);
     border: none;
     border-radius: var(--radius-sm);
+
     font-size: 0.95rem;
     font-weight: 600;
+
     transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-form__submit img {
+    width: 1.125rem;
+    height: 1.125rem;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    flex-shrink: 0;
 }
 
 .contact-form__submit:disabled {

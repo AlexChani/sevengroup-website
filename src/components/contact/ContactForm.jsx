@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useForm, ValidationError } from "@formspree/react";
-
+import publicAsset from "../../utils/publicAsset";
 import products from "../../data/products";
 import "./ContactForm.css";
 
@@ -374,7 +374,17 @@ function ContactForm({ product }) {
               className="contact-form__submit"
               disabled={state.submitting}
             >
-              {state.submitting ? t("contact.submitting") : t("contact.submit")}
+              <span>
+                {state.submitting
+                  ? t("contact.submitting")
+                  : t("contact.submit")}
+              </span>
+
+              <img
+                src={publicAsset("/images/send.svg")}
+                alt=""
+                aria-hidden="true"
+              />
             </button>
           </form>
         </div>
