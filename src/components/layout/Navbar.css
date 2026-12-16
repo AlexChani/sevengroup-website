@@ -10,6 +10,7 @@
 /* CONTACT BAR */
 
 .header-contact-bar {
+    display: none;
     width: 100%;
     background-color: var(--color-accent);
 }
@@ -140,6 +141,10 @@ nav a:active {
 @media (min-width: 48rem) {
     :root {
         --header-height: var(--header-row-height);
+    }
+
+    .header-contact-bar {
+        display: block;
     }
 
     .header-contact-bar__inner {
