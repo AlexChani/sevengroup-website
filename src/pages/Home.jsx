@@ -15,6 +15,23 @@ function Home() {
   const { t } = useTranslation();
   const { language, goToSection } = useHomeNavigation();
 
+  const pageTitle =
+    language === "ka"
+      ? "Seven Group | სახანძრო უსაფრთხოების აღჭურვილობა საქართველოში"
+      : "Seven Group | Fire Safety Equipment Supplier in Georgia";
+
+  const pageDescription = t("home.description");
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${getAbsoluteUrl("ka")}#organization`,
+    name: "Seven Group",
+    url: getAbsoluteUrl("ka"),
+    logo: getAbsoluteUrl("images/SevenGroupIcon.jpg"),
+    description: pageDescription,
+  };
+
   const location = useLocation();
   const navigationType = useNavigationType();
 
@@ -51,23 +68,6 @@ function Home() {
         root.style.scrollBehavior = previousBehavior;
       });
     });
-
-    const pageTitle =
-      language === "ka"
-        ? "Seven Group | სახანძრო უსაფრთხოების აღჭურვილობა საქართველოში"
-        : "Seven Group | Fire Safety Equipment Supplier in Georgia";
-
-    const pageDescription = t("home.description");
-
-    const organizationSchema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": `${getAbsoluteUrl("ka")}#organization`,
-      name: "Seven Group",
-      url: getAbsoluteUrl("ka"),
-      logo: getAbsoluteUrl("images/SevenGroupIcon.jpg"),
-      description: pageDescription,
-    };
 
     return () => {
       cancelAnimationFrame(firstFrame);
