@@ -25,7 +25,8 @@
       "about-description": "We supply fire safety equipment to businesses, contractors and organisations. Contact us if you’re sourcing equipment for a new system or looking to replace an existing device.",
       "contact-eyebrow": "CONTACT",
       "contact-title": "Tell us what your project needs",
-      "contact-description": "Request product information, check availability or ask for a quoteand our team will get back to you."
+      "contact-description": "Request product information, check availability or ask for a quote, and our team will get back to you.",
+      "heroImageAlt": "Fire alarm control panel and fire safety equipment"
     },
     "products": {
       "brand": "Brand",
@@ -41,7 +42,9 @@
       "contact-title": "Interested in this product?",
       "contact-description": "Tell us the quantity and project requirements. Ask about pricing, availability or technical information.",
       "requestQuote": "Request a Quote",
-      "technicalInformation": "Technical Information"
+      "technicalInformation": "Technical Information",
+      "notFound": "Product not found",
+"notFoundDescription": "The requested product could not be found in the catalogue."
     },
     "contact": {
       "title": "Request a Quote",

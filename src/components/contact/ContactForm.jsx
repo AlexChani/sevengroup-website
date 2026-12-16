@@ -95,7 +95,6 @@ function ContactForm({ product }) {
     return (
       <section
         className="contact-form-section"
-        id="contact"
         aria-labelledby={`${idPrefix}-heading`}
       >
         <div className="container">
@@ -120,7 +119,6 @@ function ContactForm({ product }) {
   return (
     <section
       className="contact-form-section"
-      id="contact"
       aria-labelledby={`${idPrefix}-heading`}
     >
       <div className="container">

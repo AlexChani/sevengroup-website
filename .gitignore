@@ -17,6 +17,11 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+
 *.suo
 *.ntvs*
 *.njsproj

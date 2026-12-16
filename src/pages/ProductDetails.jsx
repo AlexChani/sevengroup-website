@@ -8,6 +8,8 @@ import publicAsset from "../utils/publicAsset";
 import ContactInfo from "../components/contact/ContactInfo";
 import "./ProductDetails.css";
 
+import SEO from "../components/SEO";
+
 function ProductDetails() {
   const { slug, lang } = useParams();
   const { t } = useTranslation();
@@ -34,14 +36,27 @@ function ProductDetails() {
 
   if (!product) {
     return (
-      <div className="container">
-        <h1>Product not found</h1>
-        <Link to={`/${language}#products`}>← {t("products.back")}</Link>
-      </div>
+      <>
+        <SEO
+          title={`${t("products.notFound")} | Seven Group`}
+          description={t("products.notFoundDescription")}
+          path={`${language}/products/${slug}`}
+          noIndex
+        />
+
+        <div className="container">
+          <h1>{t("products.notFound")}</h1>
+          <Link to={`/${language}#products`}>← {t("products.back")}</Link>
+        </div>
+      </>
     );
   }
 
   const activeImage = gallery[activeImageIndex] ?? gallery[0];
+
+  const productPageTitle = `${product.name[language]} (${product.model}) | Seven Group`;
+
+  const productPageDescription = `${product.name[language]} (${product.model}). ${product.description[language]}`;
 
   function handleBack() {
     const hasReturnLocation = typeof location.state?.returnTo === "string";
@@ -79,6 +94,17 @@ function ProductDetails() {
 
   return (
     <>
+      <SEO
+        title={productPageTitle}
+        description={productPageDescription}
+        path={`${language}/products/${product.slug}`}
+        alternateKa={`ka/products/${product.slug}`}
+        alternateEn={`en/products/${product.slug}`}
+        image={product.image || "images/heroImage.jpg"}
+        imageAlt={product.name[language]}
+        locale={language === "ka" ? "ka_GE" : "en_US"}
+      />
+
       <section className="product-details">
         <div className="product-details__container">
           <button

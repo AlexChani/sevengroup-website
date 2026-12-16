@@ -9,6 +9,8 @@ import publicAsset from "../utils/publicAsset";
 import ContactInfo from "../components/contact/ContactInfo";
 import "./Home.css";
 
+import SEO, { getAbsoluteUrl } from "../components/SEO";
+
 function Home() {
   const { t } = useTranslation();
   const { language, goToSection } = useHomeNavigation();
@@ -50,6 +52,23 @@ function Home() {
       });
     });
 
+    const pageTitle =
+      language === "ka"
+        ? "Seven Group | სახანძრო უსაფრთხოების აღჭურვილობა საქართველოში"
+        : "Seven Group | Fire Safety Equipment Supplier in Georgia";
+
+    const pageDescription = t("home.description");
+
+    const organizationSchema = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${getAbsoluteUrl("ka")}#organization`,
+      name: "Seven Group",
+      url: getAbsoluteUrl("ka"),
+      logo: getAbsoluteUrl("images/SevenGroupIcon.jpg"),
+      description: pageDescription,
+    };
+
     return () => {
       cancelAnimationFrame(firstFrame);
       if (secondFrame) cancelAnimationFrame(secondFrame);
@@ -58,6 +77,18 @@ function Home() {
 
   return (
     <>
+      <SEO
+        title={pageTitle}
+        description={pageDescription}
+        path={language}
+        alternateKa="ka"
+        alternateEn="en"
+        image="images/heroImage.jpg"
+        imageAlt={t("home.heroImageAlt")}
+        locale={language === "ka" ? "ka_GE" : "en_US"}
+        structuredData={organizationSchema}
+      />
+
       <section className="hero" id="home" aria-labelledby="hero-heading">
         <div className="hero-texts">
           <div className="eyebrow">
@@ -93,7 +124,7 @@ function Home() {
 
         <img
           src={publicAsset("/images/heroImage.jpg")}
-          alt="hero-image"
+          alt={t("home.heroImageAlt")}
           className="hero-image"
         />
       </section>
@@ -118,7 +149,7 @@ function Home() {
       >
         <div>
           <p className="section-eyebrow">{t("home.about")}</p>
-          <h3 id="home-about-heading">{t("home.about-title")}</h3>
+          <h2 id="home-about-heading">{t("home.about-title")}</h2>
         </div>
         <p className="section-description">{t("home.about-description")}</p>
       </section>
@@ -130,7 +161,7 @@ function Home() {
       >
         <p className="contact-section-eyebrow">{t("home.contact-eyebrow")}</p>
 
-        <h4 id="home-contact-heading">{t("home.contact-title")}</h4>
+        <h2 id="home-contact-heading">{t("home.contact-title")}</h2>
 
         <p className="contact-section-description">
           {t("home.contact-description")}
