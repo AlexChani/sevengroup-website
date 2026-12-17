@@ -24,8 +24,15 @@
 
 .product-details__content {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
     gap: 2rem;
+}
+
+.product-details__info,
+.product-specifications {
+    width: 100%;
+    min-width: 0;
 }
 
 .product-details__right-column {
@@ -121,6 +128,11 @@
     font-size: var(--text-sm);
     font-weight: 500;
 
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+
     transition:
         background-color 0.2s ease,
         border-color 0.2s ease;
@@ -164,7 +176,7 @@
     font-weight: 500;
 }
 
-#home-contact-heading {
+#products-contact-heading {
     color: var(--color-surface);
     font-size: var(--text-2xl);
     font-weight: 600;
@@ -239,7 +251,7 @@
     }
 
     .product-details__content {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: start;
         gap: 3rem;
     }

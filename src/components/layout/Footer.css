@@ -35,10 +35,6 @@ footer {
     line-height: 1.4;
 }
 
-p {
-    color: var(--color-border);
-}
-
 .divider{
     background-color: var(--color-text-secondary);
     height: 0.1rem;

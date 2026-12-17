@@ -77,20 +77,6 @@
     font-size: var(--text-xs);
 }
 
-.contact-info--footer .contact-info__item {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    gap: 0.4rem;
-    white-space: nowrap;
-}
-
-.contact-info--footer .contact-info__item span {
-    min-width: 0;
-    font-size: clamp(0.65rem, 1.2vw, 0.875rem);
-    white-space: nowrap;
-}
-
 /* HEADER */
 
 .contact-info--header {

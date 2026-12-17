@@ -87,11 +87,14 @@ header {
     display: flex;
     align-items: center;
     height: var(--header-row-height);
+    min-width: 0;
 }
 
 .header-logo img {
-    max-height: 65%;
+    display: block;
+    height: 3rem;
     width: auto;
+    max-width: 100%;
     object-fit: contain;
 }
 
@@ -180,5 +183,9 @@ nav a:active {
         min-height: var(--header-row-height);
         justify-content: center;
         gap: clamp(1rem, 2vw, 2rem);
+    }
+
+    .header-logo img {
+        height: 3.25rem;
     }
 }
