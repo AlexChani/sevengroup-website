@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import './SpecificationsTable.css';
 
 function getLocalizedValue(value, language) {
