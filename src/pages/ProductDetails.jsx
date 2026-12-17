@@ -54,9 +54,15 @@ function ProductDetails() {
 
   const activeImage = gallery[activeImageIndex] ?? gallery[0];
 
-  const productPageTitle = `${product.name[language]} (${product.model}) | Seven Group`;
+  const brand = typeof product.brand === "string" ? product.brand.trim() : "";
 
-  const productPageDescription = `${product.name[language]} (${product.model}). ${product.description[language]}`;
+  const model = typeof product.model === "string" ? product.model.trim() : "";
+
+  const productIdentifier = model ? ` (${model})` : "";
+
+  const productPageTitle = `${product.name[language]}${productIdentifier} | Seven Group`;
+
+  const productPageDescription = `${product.name[language]}${productIdentifier}. ${product.description[language]}`;
 
   function handleBack() {
     const hasReturnLocation = typeof location.state?.returnTo === "string";
@@ -151,8 +157,10 @@ function ProductDetails() {
             <div className="product-details__right-column">
               <div className="product-details__info">
                 <h1>{product.name[language]}</h1>
-                <p className="product-details__brand">{product.brand}</p>
-                <p className="product-details__model">{product.model}</p>
+
+                {brand && <p className="product-details__brand">{brand}</p>}
+
+                {model && <p className="product-details__model">{model}</p>}
 
                 <h2 className="product-details__price">
                   {typeof product.price === "number"

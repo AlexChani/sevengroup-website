@@ -13,6 +13,10 @@ function ProductCard({ product }) {
   const productName =
     product.name?.[language] ?? product.name?.ka ?? product.name?.en ?? "";
 
+  const brand = typeof product.brand === "string" ? product.brand.trim() : "";
+
+  const model = typeof product.model === "string" ? product.model.trim() : "";
+
   const formattedPrice =
     typeof product.price === "number"
       ? new Intl.NumberFormat(language === "ka" ? "ka-GE" : "en-US", {
@@ -46,20 +50,26 @@ function ProductCard({ product }) {
             decoding="async"
           />
         ) : (
-          <div className="product-card__placeholder">{product.model}</div>
+          <div className="product-card__placeholder">
+            {model || productName}
+          </div>
         )}
       </div>
 
       <div className="product-card__content">
-        <p className="product-card__brand">
-          <span>{t("products.brand")}:</span> {product.brand}
-        </p>
+        {brand && (
+          <p className="product-card__brand">
+            <span>{t("products.brand")}:</span> {brand}
+          </p>
+        )}
 
         <h3 className="product-card__name">{productName}</h3>
 
-        <p className="product-card__model">
-          <span>{t("products.model")}:</span> {product.model}
-        </p>
+        {model && (
+          <p className="product-card__model">
+            <span>{t("products.model")}:</span> {model}
+          </p>
+        )}
 
         <div className="product-card__price">
           <span>{t("products.price")}</span>
