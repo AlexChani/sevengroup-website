@@ -9,7 +9,7 @@ const products = [
             en: 'Addressable Fire Alarm Control Panel'
         },
 
-        brand: 'Brand name',
+        brand: null,
         model: 'NW6300',
 
         price: null,
@@ -108,7 +108,7 @@ const products = [
             en: 'Addressable Fire Alarm Siren'
         },
 
-        brand: 'Brand name',
+        brand: null,
         model: 'FA-410D',
 
         price: 120, // Temporary price in GEL
@@ -212,7 +212,7 @@ const products = [
             en: 'Addressable Manual Call Point (Wired)'
         },
 
-        brand: 'Brand name',
+        brand: null,
         model: 'FA-516D',
 
         price: 35, // Temporary price in GEL
@@ -315,7 +315,7 @@ const products = [
             en: 'Addressable Smoke Detector'
         },
 
-        brand: 'Brand name',
+        brand: null,
         model: 'SD-605HD',
 
         price: null,
@@ -420,7 +420,7 @@ const products = [
             en: 'Addressable Switch Module'
         },
 
-        brand: 'Brand name',
+        brand: null,
         model: 'MD-103D',
 
         price: null,
@@ -499,7 +499,7 @@ const products = [
             en: 'Address Coding Programmer'
         },
 
-        brand: 'Brand name',
+        brand: null,
         model: 'EN-01D',
 
         price: null,
@@ -566,7 +566,7 @@ const products = [
             en: '60 LED Emergency Light'
         },
 
-        brand: 'Brand name',
+        brand: 'TUOMING',
         model: 'S412-60',
 
         price: null,
@@ -662,7 +662,7 @@ const products = [
             en: 'EXIT Sign'
         },
 
-        brand: 'Brand name',
+        brand: 'TUOMING',
         model: 'S504',
 
         price: null,
@@ -750,7 +750,7 @@ const products = [
             en: 'Exit Sign with Stairs'
         },
 
-        brand: 'Brand name',
+        brand: 'TUOMING',
         model: 'S504',
 
         price: null,
@@ -831,7 +831,7 @@ const products = [
             en: 'Exit Sign with Arrow'
         },
 
-        brand: 'Brand name',
+        brand: 'TUOMING',
         model: 'S504',
 
         price: null,
@@ -919,7 +919,7 @@ const products = [
             en: 'Wall Speaker 5-10W'
         },
 
-        brand: 'Brand name',
+        brand: 'KACAUDIO',
         model: '117B',
 
         price: null,
@@ -983,7 +983,7 @@ const products = [
             en: 'Emergency Announcement Microphone'
         },
 
-        brand: 'Brand name',
+        brand: 'KACAUDIO',
         model: 'KC-022',
 
         price: null,
@@ -1067,7 +1067,7 @@ const products = [
             en: 'Public Address Mixer Amplifier 60W'
         },
 
-        brand: 'Brand name',
+        brand: 'C&C',
         model: 'J06D 60W',
 
         price: null,
