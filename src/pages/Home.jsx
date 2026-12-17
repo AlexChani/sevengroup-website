@@ -39,7 +39,9 @@ function Home() {
     const statePosition = location.state?.restoreScrollY;
     const savedPosition = sessionStorage.getItem("productsScrollPosition");
 
-    const shouldRestoreFromState = typeof statePosition === "number";
+    const shouldRestoreFromState =
+      navigationType === "REPLACE" &&
+      typeof statePosition === "number";
 
     const shouldRestoreFromHistory =
       navigationType === "POP" && savedPosition !== null;
