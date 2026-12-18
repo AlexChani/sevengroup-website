@@ -52,7 +52,7 @@ function ProductDetails() {
         />
 
         <div className="container">
-          <h1>{t("products.notFound")}</h1>
+          <h1 className="product-not-found">{t("products.notFound")}</h1>
           <Link to={`/${language}#products`}>← {t("products.back")}</Link>
         </div>
       </>
