@@ -30,14 +30,33 @@ function ProductCard({ product }) {
     <Link
       to={`/${language}/products/${product.slug}`}
       className="product-card"
+      data-product-slug={product.slug}
       state={{
         returnTo: `${location.pathname}${location.search}${location.hash}`,
       }}
-      onClick={() => {
+      onClick={(event) => {
+        // Do not overwrite the current tab's return position for modified clicks.
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        const cardTop = event.currentTarget.getBoundingClientRect().top;
+
         sessionStorage.setItem(
           "productsScrollPosition",
           String(window.scrollY)
         );
+        sessionStorage.setItem(
+          "productsScrollAnchor",
+          JSON.stringify({ slug: product.slug, top: cardTop })
+        );
+        sessionStorage.setItem("productsReturnLanguage", language);
       }}
     >
       <div className="product-card__image-wrapper">

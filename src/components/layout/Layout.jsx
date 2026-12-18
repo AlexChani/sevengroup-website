@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useParams, useLocation, Outlet } from 'react-router-dom';
+import { useParams, useLocation, Outlet, useNavigationType } from 'react-router-dom';
 import i18n from '../../i18n';
 
 import Navbar from './Navbar';
@@ -16,6 +16,13 @@ function Layout() {
     }, [lang]);
 
     const location = useLocation();
+    const navigationType = useNavigationType();
+
+    useEffect(() => {
+        if ('scrollRestoration' in window.history) {
+            window.history.scrollRestoration = 'manual';
+        }
+    }, []);
 
     const pagePath = location.pathname
         .replace(/^\/(ka|en)(?=\/|$)/, '')
@@ -27,6 +34,20 @@ function Layout() {
         if (previousPagePath.current === pagePath) return;
     
         previousPagePath.current = pagePath;
+
+        // Home restores its product-card position after a POP. Other POP
+        // destinations, such as going forward to a product page, start at the top.
+        const homeHasSavedPosition =
+            pagePath === '/' &&
+            navigationType === 'POP' &&
+            sessionStorage.getItem('productsScrollPosition') !== null;
+
+        if (
+            homeHasSavedPosition ||
+            typeof location.state?.restoreScrollY === 'number'
+        ) {
+            return;
+        }
     
         const frame = requestAnimationFrame(() => {
             if (location.hash) {
@@ -48,7 +69,7 @@ function Layout() {
         });
     
         return () => cancelAnimationFrame(frame);
-    }, [pagePath, location.hash]);
+    }, [pagePath, location.hash, navigationType, location.state?.restoreScrollY]);
 
     return (
         <div className="site-layout">

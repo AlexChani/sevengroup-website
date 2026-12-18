@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
-import { useNavigationType, useLocation } from "react-router-dom";
+import { useNavigationType, useLocation, useNavigate } from "react-router-dom";
 import useHomeNavigation from "../hooks/useHomeNavigation";
 import products from "../data/products";
 import ProductGrid from "../components//products/ProductGrid";
@@ -34,21 +34,19 @@ function Home() {
 
   const location = useLocation();
   const navigationType = useNavigationType();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const statePosition = location.state?.restoreScrollY;
     const savedPosition = sessionStorage.getItem("productsScrollPosition");
 
     const shouldRestoreFromState =
-      navigationType === "REPLACE" &&
-      typeof statePosition === "number";
+      typeof statePosition === "number" && Number.isFinite(statePosition);
 
     const shouldRestoreFromHistory =
       navigationType === "POP" && savedPosition !== null;
 
-    if (!shouldRestoreFromState && !shouldRestoreFromHistory) {
-      return;
-    }
+    if (!shouldRestoreFromState && !shouldRestoreFromHistory) return;
 
     const position = shouldRestoreFromState
       ? statePosition
@@ -56,26 +54,88 @@ function Home() {
 
     if (!Number.isFinite(position)) return;
 
-    sessionStorage.removeItem("productsScrollPosition");
+    // Browser Back returns to the language of the previous history entry.
+    // Replace that entry with the language most recently selected on the product page.
+    if (shouldRestoreFromHistory) {
+      const returnLanguage = sessionStorage.getItem("productsReturnLanguage");
 
+      if (
+        (returnLanguage === "ka" || returnLanguage === "en") &&
+        returnLanguage !== language
+      ) {
+        navigate(`/${returnLanguage}`, {
+          replace: true,
+          state: { restoreScrollY: position },
+        });
+        return;
+      }
+    }
+
+    let cancelled = false;
+    let firstFrame;
     let secondFrame;
 
-    const firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(() => {
-        const root = document.documentElement;
-        const previousBehavior = root.style.scrollBehavior;
+    const restorePosition = () => {
+      if (cancelled) return;
 
-        root.style.scrollBehavior = "auto";
-        window.scrollTo(0, position);
-        root.style.scrollBehavior = previousBehavior;
+      let anchor = null;
+      const savedAnchor = sessionStorage.getItem("productsScrollAnchor");
+
+      if (savedAnchor) {
+        try {
+          anchor = JSON.parse(savedAnchor);
+        } catch {
+          anchor = null;
+        }
+      }
+
+      const anchorCard = anchor?.slug
+        ? Array.from(document.querySelectorAll("[data-product-slug]")).find(
+            (element) => element.dataset.productSlug === anchor.slug
+          )
+        : null;
+
+      let targetPosition = position;
+
+      if (anchorCard && Number.isFinite(anchor.top)) {
+        const currentTop = anchorCard.getBoundingClientRect().top;
+        targetPosition = window.scrollY + currentTop - anchor.top;
+      }
+
+      // Prevent the site's global smooth-scroll setting from animating restoration.
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, targetPosition);
+      root.style.scrollBehavior = previousBehavior;
+    };
+
+    const scheduleRestore = () => {
+      if (cancelled) return;
+
+      firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(restorePosition);
       });
-    });
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(scheduleRestore);
+    } else {
+      scheduleRestore();
+    }
 
     return () => {
-      cancelAnimationFrame(firstFrame);
+      cancelled = true;
+      if (firstFrame) cancelAnimationFrame(firstFrame);
       if (secondFrame) cancelAnimationFrame(secondFrame);
     };
-  }, [navigationType, location.key, location.state?.restoreScrollY]);
+  }, [
+    navigationType,
+    location.key,
+    location.state?.restoreScrollY,
+    language,
+    navigate,
+  ]);
 
   return (
     <>

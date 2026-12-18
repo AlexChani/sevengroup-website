@@ -32,7 +32,14 @@ function ProductDetails() {
 
   useEffect(() => {
     setActiveImageIndex(0);
-  }, [slug]);
+
+    // A directly opened product has no catalogue entry to restore to.
+    if (typeof location.state?.returnTo !== "string") {
+      sessionStorage.removeItem("productsScrollPosition");
+      sessionStorage.removeItem("productsScrollAnchor");
+      sessionStorage.removeItem("productsReturnLanguage");
+    }
+  }, [slug, location.state?.returnTo]);
 
   if (!product) {
     return (
@@ -67,35 +74,19 @@ function ProductDetails() {
   function handleBack() {
     const hasReturnLocation = typeof location.state?.returnTo === "string";
 
-    const originalPath = hasReturnLocation
-      ? location.state.returnTo
-      : `/${language}`;
+    if (hasReturnLocation) {
+      // The clicked product saved the scroll position. Keep the latest language
+      // selected on this page, then return to the actual previous history entry.
+      sessionStorage.setItem("productsReturnLanguage", language);
+      navigate(-1);
+      return;
+    }
 
-    const localizedPath = originalPath.replace(
-      /^\/(ka|en)(?=\/|$)/,
-      `/${language}`
-    );
-
-    const savedPosition = sessionStorage.getItem("productsScrollPosition");
-
-    const restoreScrollY =
-      hasReturnLocation && savedPosition !== null
-        ? Number(savedPosition)
-        : undefined;
-
-    const canRestore =
-      typeof restoreScrollY === "number" && Number.isFinite(restoreScrollY);
-
-    const returnPath = canRestore
-      ? localizedPath.split("#")[0]
-      : `${localizedPath.split("#")[0]}#products`;
-
+    // A directly opened product has no catalogue history entry to restore.
     sessionStorage.removeItem("productsScrollPosition");
-
-    navigate(returnPath, {
-      replace: true,
-      state: canRestore ? { restoreScrollY } : undefined,
-    });
+    sessionStorage.removeItem("productsScrollAnchor");
+    sessionStorage.removeItem("productsReturnLanguage");
+    navigate(`/${language}#products`, { replace: true });
   }
 
   return (

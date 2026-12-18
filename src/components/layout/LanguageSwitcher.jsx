@@ -14,16 +14,32 @@ function LanguageSwitcher() {
     function switchLanguage() {
         const nextLanguage = lang === 'ka' ? 'en' : 'ka';
 
+        const hasSavedProductReturn =
+            sessionStorage.getItem('productsScrollAnchor') !== null;
+
+        if (
+            hasSavedProductReturn ||
+            (/^\/(ka|en)\/products\//.test(location.pathname) &&
+                typeof location.state?.returnTo === 'string')
+        ) {
+            sessionStorage.setItem('productsReturnLanguage', nextLanguage);
+        }
+
         const currentPage = location.pathname.replace(
             /^\/(ka|en)(?=\/|$)/,
             ''
         );
 
+        const nextState =
+            typeof location.state?.returnTo === 'string'
+                ? location.state
+                : undefined;
+
         navigate(
             `/${nextLanguage}${currentPage}${location.search}${location.hash}`,
             {
                 replace: true,
-                state: location.state
+                state: nextState
             }
         );
     }
